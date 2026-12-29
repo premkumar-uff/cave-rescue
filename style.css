@@ -64,6 +64,7 @@ body {
   height: auto;
   background: #121720;
   border-radius: 6px;
+  image-rendering: crisp-edges;
 }
 
 .game-footer {
