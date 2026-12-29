@@ -1,0 +1,81 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2078 >>
+stream
+BT
+/F1 16 Tf
+50 755 Td
+16 TL
+(CAVE RESCUE - SIMPLE GAME EXPLAINER) Tj
+/F1 11 Tf
+14 TL
+T* (===================================) Tj
+T* () Tj
+T* (1. WHAT IS CAVE RESCUE?) Tj
+T* (Cave Rescue is a single-screen 2D HTML5 Canvas emergency game.) Tj
+T* (Your mission is to rapidly deploy rescue equipment, reach trapped) Tj
+T* (explorers inside a cave, and extract them before oxygen runs out.) Tj
+T* () Tj
+T* (2. CONTROLS) Tj
+T* (- Move Left / Right : A / D or Left / Right Arrow) Tj
+T* (- Jump / Climb Rope : W / Up Arrow) Tj
+T* (- Climb Down Rope   : S / Down Arrow) Tj
+T* (- Select Equipment  : 1 \(Rope\), 2 \(Drill\), 3 \(Medkit\)) Tj
+T* (- Use / Confirm     : Space or E) Tj
+T* (- Pause / Resume    : P) Tj
+T* (- Restart Level     : R) Tj
+T* (- Mute / Unmute SFX : M) Tj
+T* () Tj
+T* (3. EQUIPMENT) Tj
+T* (- [1] Rope   : Deploy vertical ropes to climb cliffs or drop safely.) Tj
+T* (- [2] Drill  : Break cracked boulders blocking cave passages.) Tj
+T* (- [3] Medkit : Stabilize and rescue nearby trapped explorers.) Tj
+T* () Tj
+T* (4. LEVELS) Tj
+T* (- Level 1 \(Guided Descent\):) Tj
+T* (  A guided starter cave with on-screen hints teaching Rope, Drill,) Tj
+T* (  and Medkit. Generous charges \(R:6 D:6 M:4\) and 110s O2 timer.) Tj
+T* () Tj
+T* (- Level 2 \(Pressure Vault\):) Tj
+T* (  Adds environment switches \(GATE A blast door, VENT B gas shut-off\)) Tj
+T* (  and a strict equipment charge cap \(R:3 D:3 M:3\) with 95s O2 timer.) Tj
+T* () Tj
+T* (5. PROJECT FILES \(SIMPLE & CLEAN\)) Tj
+T* (- index.html    : Entry page that runs the game in the browser) Tj
+T* (- style.css     : Responsive dark cave styling) Tj
+T* (- src/game.js   : Game loop, physics, collision, lighting, HUD) Tj
+T* (- src/levels.js : Tile maps for Level 1 and Level 2) Tj
+T* (- src/input.js  : Keyboard input handler) Tj
+T* (- src/audio.js  : Web Audio procedural sound effects) Tj
+T* (- phases.txt    : 26-phase development roadmap) Tj
+T* (- README.md     : Quick start guide) Tj
+T* () Tj
+T* (GitHub: https://github.com/premkumar-uff/cave-rescue) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002370 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2440
+%%EOF
