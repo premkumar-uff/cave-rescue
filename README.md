@@ -31,5 +31,11 @@ cave rescue/
 └── README.md
 ```
 
+## Documentation
+- [`docs/CONTROLS.md`](docs/CONTROLS.md) — Keyboard quick reference
+- [`docs/EQUIPMENT.md`](docs/EQUIPMENT.md) — Equipment charges and Level 2 cap tips
+- [`docs/LEVEL_DESIGN.md`](docs/LEVEL_DESIGN.md) — Tile legend and stage progression
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Module layout and rendering specs
+
 ## Roadmap
 All 26 phases documented in [`phases.txt`](phases.txt) are complete and committed to GitHub.
