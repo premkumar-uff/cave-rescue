@@ -6,12 +6,47 @@
   const ctx = canvas.getContext("2d");
   const statusText = document.getElementById("statusText");
 
+  const FIXED_DT = 1 / 60;
+  const MAX_FRAME_DT = 0.05;
+
+  const loop = {
+    rafId: null,
+    lastTime: 0,
+    accumulator: 0,
+    elapsed: 0,
+    paused: false,
+    ticks: 0,
+    fps: 0,
+    fpsFrames: 0,
+    fpsTimer: 0,
+  };
+
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(LOGICAL_WIDTH * dpr);
     canvas.height = Math.round(LOGICAL_HEIGHT * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     renderScene();
+  }
+
+  function resetLoop() {
+    loop.accumulator = 0;
+    loop.elapsed = 0;
+    loop.ticks = 0;
+    loop.paused = false;
+    loop.lastTime = performance.now();
+  }
+
+  function togglePause() {
+    loop.paused = !loop.paused;
+    if (!loop.paused) {
+      loop.lastTime = performance.now();
+    }
+  }
+
+  function update(dt) {
+    loop.elapsed += dt;
+    loop.ticks += 1;
   }
 
   function drawCaveBackground() {
@@ -51,22 +86,62 @@
     ctx.fillStyle = "#f59e0b";
     ctx.font = "bold 36px Segoe UI, system-ui, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("CAVE RESCUE", LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 - 16);
+    ctx.fillText("CAVE RESCUE", LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 - 24);
 
     ctx.fillStyle = "#94a3b8";
     ctx.font = "16px Segoe UI, system-ui, sans-serif";
     ctx.fillText(
-      "Phase 2: DPI-Scaled Single-Screen Viewport Ready",
+      `Phase 3: Fixed-Timestep Loop (${loop.paused ? "PAUSED" : "RUNNING"})`,
       LOGICAL_WIDTH / 2,
-      LOGICAL_HEIGHT / 2 + 20
+      LOGICAL_HEIGHT / 2 + 12
+    );
+
+    ctx.fillStyle = "#64748b";
+    ctx.font = "14px Consolas, monospace";
+    ctx.fillText(
+      `t=${loop.elapsed.toFixed(1)}s  ticks=${loop.ticks}  fps=${loop.fps}`,
+      LOGICAL_WIDTH / 2,
+      LOGICAL_HEIGHT / 2 + 40
     );
 
     if (statusText) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      statusText.textContent = `${LOGICAL_WIDTH}×${LOGICAL_HEIGHT} @ ${dpr}x DPR`;
+      statusText.textContent = `${loop.fps} FPS | ${loop.paused ? "Paused" : "Running"}`;
     }
   }
 
+  function frame(now) {
+    const rawDt = (now - loop.lastTime) / 1000;
+    loop.lastTime = now;
+    const dt = Math.min(Math.max(rawDt, 0), MAX_FRAME_DT);
+
+    if (!loop.paused) {
+      loop.accumulator += dt;
+      while (loop.accumulator >= FIXED_DT) {
+        update(FIXED_DT);
+        loop.accumulator -= FIXED_DT;
+      }
+    }
+
+    loop.fpsFrames += 1;
+    loop.fpsTimer += rawDt;
+    if (loop.fpsTimer >= 0.5) {
+      loop.fps = Math.round(loop.fpsFrames / loop.fpsTimer);
+      loop.fpsFrames = 0;
+      loop.fpsTimer = 0;
+    }
+
+    renderScene();
+    loop.rafId = requestAnimationFrame(frame);
+  }
+
+  window.CaveRescue = {
+    resetLoop,
+    togglePause,
+    getLoopState: () => ({ ...loop }),
+  };
+
   window.addEventListener("resize", resizeCanvas);
   resizeCanvas();
+  resetLoop();
+  loop.rafId = requestAnimationFrame(frame);
 })();
