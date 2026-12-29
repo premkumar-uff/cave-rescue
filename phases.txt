@@ -1,0 +1,107 @@
+CAVE RESCUE - 26-PHASE DEVELOPMENT ROADMAP
+==========================================
+
+Game Summary
+------------
+Genre/Category : Emergency
+Difficulty     : Medium
+Core Mechanic  : Rapidly deploying rescue equipment to reach trapped explorers in a cave
+Level 1 Focus  : Guided starter stage teaching core rescue rules and equipment usage
+Level 2 Focus  : Secondary environment switches combined with a strict resource cap
+Implementation : Single-screen 2D HTML5 Canvas / JavaScript with sprite collision and HUD state tracking
+Repository     : https://github.com/premkumar-uff/cave-rescue
+
+Workflow Rule: Commit and push to GitHub after each completed phase.
+
+
+FOUNDATION & CORE ENGINE (Phases 1-5)
+-------------------------------------
+Phase 1: Project Scaffold
+- Create index.html, style.css, src/game.js, folder structure, and README.md.
+
+Phase 2: Canvas & Viewport Setup
+- Responsive single-screen HTML5 Canvas with crisp DPI scaling and cave-themed background frame.
+
+Phase 3: Game Loop & Timing
+- Fixed-timestep requestAnimationFrame loop with clamped dt, pause, and reset hooks.
+
+Phase 4: Input Manager
+- Keyboard (WASD/Arrows, 1-3 equipment select, Space/E use, R restart, P pause) and optional mouse/touch support.
+
+Phase 5: State Machine
+- Core game states (TITLE, PLAYING, LEVEL_COMPLETE, GAME_OVER, VICTORY) with clean transitions.
+
+
+WORLD, RENDERING & COLLISION (Phases 6-10)
+------------------------------------------
+Phase 6: Tile/Grid Level System
+- Data-driven single-screen cave map loader (walls, ledges, pits, breakable rock, water/gas vents, exit zone).
+
+Phase 7: Sprite & Asset Renderer
+- Procedural/pixel-style canvas sprites for the rescuer, trapped explorers, cave tiles, hazards, and tools.
+
+Phase 8: AABB Sprite Collision Engine
+- Solid tile collision, platform/ledge checks, trigger zones, and hazard hitboxes.
+
+Phase 9: Rescuer Movement & Physics
+- Smooth walking, jumping/climbing, gravity, facing direction, and coyote/buffer polish.
+
+Phase 10: Cave Atmosphere & Lighting
+- Layered rock silhouettes, warm headlamp cone/vignette, ambient dust particles, and emergency beacons.
+
+
+EQUIPMENT & RESCUE MECHANICS (Phases 11-16)
+-------------------------------------------
+Phase 11: Equipment Framework
+- Hotbar selection, equip animations, cooldowns, and usage/charge tracking.
+
+Phase 12: Equipment #1 - Rope / Ladder
+- Deploy vertical ropes/ladders to scale cliffs and drop into shafts safely.
+
+Phase 13: Equipment #2 - Drill / Pickaxe
+- Rapidly break cracked boulders and rubble blocking cave passages.
+
+Phase 14: Equipment #3 - Medkit / Flare-Winch
+- Revive/stabilize and signal/rescue trapped explorers (and light dark zones briefly).
+
+Phase 15: Trapped Explorer Entities
+- Idle/waving animations, distress beacons, rescue progress, and following/extracted state.
+
+Phase 16: Emergency Timer & Failure Rules
+- Countdown/oxygen pressure bar, hazard damage, and clear fail conditions (timeout or trapped).
+
+
+LEVEL 1 & LEVEL 2 DESIGN (Phases 17-21)
+---------------------------------------
+Phase 17: Level 1 Layout (Guided Starter)
+- Single-screen cave introducing movement, Rope, Drill, and Medkit step-by-step.
+
+Phase 18: Level 1 Guided Prompts
+- Diegetic in-world callouts/arrows showing which equipment to use at each obstacle.
+
+Phase 19: Environment Switches (Level 2)
+- Pressure plates, levers, sliding blast doors, and vent shut-off gates wired via IDs.
+
+Phase 20: Strict Resource Cap System
+- Hard per-level equipment charge limits, "out of charges" warning, and soft-lock safe restart.
+
+Phase 21: Level 2 Layout (Switches + Cap)
+- Challenging single-screen rescue combining switches, doors, hazards, and tight resource budgeting.
+
+
+HUD, AUDIO, POLISH & RELEASE (Phases 22-26)
+-------------------------------------------
+Phase 22: HUD State Tracking
+- Live top/bottom bar: Level, Rescued (X/Y), Timer/O2, Equipment icons + remaining charges, Switches active.
+
+Phase 23: Procedural Web Audio SFX
+- Footsteps, drill crunch, rope throw, switch clunk, explorer saved chime, alarm tick, win/lose jingles.
+
+Phase 24: Game Feel & Juice
+- Hitstop, micro screen shake on drilling/doors, particle bursts, and floating feedback text (+1 RESCUED, GATE OPEN).
+
+Phase 25: UI Screens & Flow Polish
+- Clean Title overlay, Level Complete summary (time + equipment left + rating), Game Over & Victory screens.
+
+Phase 26: QA, Balancing & Final README
+- Test both levels end-to-end, tune timers/resource caps, fix edge cases, and finalize documentation.
