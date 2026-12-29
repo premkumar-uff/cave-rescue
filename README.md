@@ -35,6 +35,7 @@ cave rescue/
 - [`docs/CONTROLS.md`](docs/CONTROLS.md) — Keyboard quick reference
 - [`docs/EQUIPMENT.md`](docs/EQUIPMENT.md) — Equipment charges and Level 2 cap tips
 - [`docs/LEVEL_DESIGN.md`](docs/LEVEL_DESIGN.md) — Tile legend and stage progression
+- [`docs/AUDIO.md`](docs/AUDIO.md) — Procedural Web Audio SFX reference
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Module layout and rendering specs
 
 ## Roadmap
