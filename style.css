@@ -65,6 +65,12 @@ body {
   background: #121720;
   border-radius: 6px;
   image-rendering: crisp-edges;
+  user-select: none;
+  outline: none;
+}
+
+#gameCanvas:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .game-footer {
