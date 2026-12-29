@@ -25,7 +25,8 @@ body {
 }
 
 .game-shell {
-  width: min(100%, 1000px);
+  width: min(100%, 1024px);
+  max-height: calc(100vh - 32px);
   display: flex;
   flex-direction: column;
   gap: 10px;

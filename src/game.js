@@ -1,33 +1,72 @@
 (() => {
+  const LOGICAL_WIDTH = 960;
+  const LOGICAL_HEIGHT = 540;
+
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
   const statusText = document.getElementById("statusText");
 
-  function renderScaffold() {
-    ctx.fillStyle = "#121720";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(LOGICAL_WIDTH * dpr);
+    canvas.height = Math.round(LOGICAL_HEIGHT * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    renderScene();
+  }
 
-    ctx.strokeStyle = "#2c3749";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
+  function drawCaveBackground() {
+    const grad = ctx.createLinearGradient(0, 0, 0, LOGICAL_HEIGHT);
+    grad.addColorStop(0, "#10151f");
+    grad.addColorStop(0.55, "#19202d");
+    grad.addColorStop(1, "#0d1118");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+
+    // Subtle cavern grid for spatial reference
+    ctx.strokeStyle = "rgba(143, 160, 184, 0.06)";
+    ctx.lineWidth = 1;
+    const tile = 40;
+    for (let x = tile; x < LOGICAL_WIDTH; x += tile) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, LOGICAL_HEIGHT);
+      ctx.stroke();
+    }
+    for (let y = tile; y < LOGICAL_HEIGHT; y += tile) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(LOGICAL_WIDTH, y);
+      ctx.stroke();
+    }
+
+    // Outer cave rock frame
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(12, 12, LOGICAL_WIDTH - 24, LOGICAL_HEIGHT - 24);
+  }
+
+  function renderScene() {
+    drawCaveBackground();
 
     ctx.fillStyle = "#f59e0b";
     ctx.font = "bold 36px Segoe UI, system-ui, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("CAVE RESCUE", canvas.width / 2, canvas.height / 2 - 16);
+    ctx.fillText("CAVE RESCUE", LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 - 16);
 
-    ctx.fillStyle = "#8fa0b8";
+    ctx.fillStyle = "#94a3b8";
     ctx.font = "16px Segoe UI, system-ui, sans-serif";
     ctx.fillText(
-      "Phase 1: Project Scaffold Initialized",
-      canvas.width / 2,
-      canvas.height / 2 + 22
+      "Phase 2: DPI-Scaled Single-Screen Viewport Ready",
+      LOGICAL_WIDTH / 2,
+      LOGICAL_HEIGHT / 2 + 20
     );
 
     if (statusText) {
-      statusText.textContent = "Scaffold Loaded";
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      statusText.textContent = `${LOGICAL_WIDTH}×${LOGICAL_HEIGHT} @ ${dpr}x DPR`;
     }
   }
 
-  renderScaffold();
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
 })();
