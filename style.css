@@ -80,3 +80,19 @@ body {
   color: var(--muted);
   padding: 0 4px;
 }
+
+@media (max-width: 640px) {
+  body {
+    padding: 8px;
+  }
+
+  .game-header h1 {
+    font-size: 1.15rem;
+  }
+
+  .game-footer {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.72rem;
+  }
+}
