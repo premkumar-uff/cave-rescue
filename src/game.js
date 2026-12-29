@@ -766,17 +766,17 @@
     ctx.font = "bold 12px Consolas, monospace";
     ctx.textAlign = "left";
     ctx.fillStyle = "#f59e0b";
-    ctx.fillText(`LVL ${levelData.id}`, 12, 20);
+    ctx.fillText(`LVL ${levelData.id}${levelData.strictCap ? " [CAP]" : ""}`, 12, 20);
 
     ctx.fillStyle = "#4ade80";
-    ctx.fillText(`SAVED ${rescued}/${explorers.length}`, 74, 20);
+    ctx.fillText(`SAVED ${rescued}/${explorers.length}`, 106, 20);
 
     ctx.fillStyle = "#f87171";
-    ctx.fillText(`HP ${player.hp}/3`, 178, 20);
+    ctx.fillText(`HP ${player.hp}/3`, 204, 20);
 
     if (switches.length > 0) {
       ctx.fillStyle = "#38bdf8";
-      ctx.fillText(`SW ${swOn}/${switches.length}`, 250, 20);
+      ctx.fillText(`SW ${swOn}/${switches.length}`, 268, 20);
     }
 
     // O2 / Timer
