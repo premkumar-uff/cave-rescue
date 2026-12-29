@@ -2,12 +2,20 @@
 
 A single-screen 2D HTML5 Canvas / JavaScript emergency rescue game.
 
-## Concept
-- **Genre:** Emergency
-- **Difficulty:** Medium
-- **Core Mechanic:** Rapidly deploy rescue equipment (rope, drill, medkit/flare) to reach trapped explorers inside a cave.
-- **Level 1:** Guided starter stage teaching core cave rescue rules and equipment usage.
-- **Level 2:** Combines cave rescue with secondary environment switches and a strict resource cap.
+## How to Play
+Open `index.html` in any modern browser.
+
+### Controls
+- **Move / Jump / Climb:** `WASD` or `Arrow Keys`
+- **Select Equipment:** `1` (Rope), `2` (Drill), `3` (Medkit)
+- **Use Equipment / Confirm:** `Space` or `E`
+- **Pause:** `P`
+- **Restart Level:** `R`
+- **Mute Audio:** `M`
+
+## Levels
+1. **Level 1 — Guided Descent:** Starter stage with in-world prompts teaching Rope, Drill, and Medkit rescue mechanics.
+2. **Level 2 — Pressure Vault:** Combines secondary environment switches (blast door & gas vent shut-off) with a strict equipment charge cap.
 
 ## Project Structure
 ```text
@@ -15,10 +23,13 @@ cave rescue/
 ├── index.html
 ├── style.css
 ├── src/
+│   ├── audio.js
+│   ├── input.js
+│   ├── levels.js
 │   └── game.js
 ├── phases.txt
 └── README.md
 ```
 
-## Development
-Built in 26 phases — see [`phases.txt`](phases.txt) for the full roadmap. Each phase is committed and pushed upon completion.
+## Roadmap
+All 26 phases documented in [`phases.txt`](phases.txt) are complete and committed to GitHub.
