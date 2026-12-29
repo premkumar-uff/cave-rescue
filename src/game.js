@@ -886,6 +886,21 @@
     requestAnimationFrame(frame);
   }
 
+  window.CaveRescue = {
+    startGame,
+    restartLevel,
+    togglePause,
+    getState: () => ({
+      gameState,
+      level: levelData ? levelData.id : 0,
+      timeLeft: Number(timeLeft.toFixed(1)),
+      rescued: explorers.filter((e) => e.rescued).length,
+      totalExplorers: explorers.length,
+      charges: { ...charges },
+      hp: player.hp,
+    }),
+  };
+
   window.addEventListener("resize", resizeCanvas);
   initDust();
   resizeCanvas();
