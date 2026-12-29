@@ -21,6 +21,24 @@
     fpsTimer: 0,
   };
 
+  let selectedSlot = 0;
+  let lastAction = "none";
+
+  const input = window.CaveInput.createInputManager({
+    onPause: () => togglePause(),
+    onRestart: () => {
+      resetLoop();
+      lastAction = "restart";
+    },
+    onSelectSlot: (slot) => {
+      selectedSlot = slot;
+      lastAction = `equip #${slot + 1}`;
+    },
+    onUse: () => {
+      lastAction = `use #${selectedSlot + 1}`;
+    },
+  });
+
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(LOGICAL_WIDTH * dpr);
@@ -47,6 +65,7 @@
   function update(dt) {
     loop.elapsed += dt;
     loop.ticks += 1;
+    input.endFrame();
   }
 
   function drawCaveBackground() {
@@ -91,17 +110,26 @@
     ctx.fillStyle = "#94a3b8";
     ctx.font = "16px Segoe UI, system-ui, sans-serif";
     ctx.fillText(
-      `Phase 3: Fixed-Timestep Loop (${loop.paused ? "PAUSED" : "RUNNING"})`,
+      `Phase 4: Input Manager (${loop.paused ? "PAUSED" : "RUNNING"})`,
       LOGICAL_WIDTH / 2,
       LOGICAL_HEIGHT / 2 + 12
     );
 
+    const axis = input.getMoveAxis();
     ctx.fillStyle = "#64748b";
     ctx.font = "14px Consolas, monospace";
     ctx.fillText(
-      `t=${loop.elapsed.toFixed(1)}s  ticks=${loop.ticks}  fps=${loop.fps}`,
+      `axis=(${axis.x},${axis.y})  slot=#${selectedSlot + 1}  last=${lastAction}  fps=${loop.fps}`,
       LOGICAL_WIDTH / 2,
       LOGICAL_HEIGHT / 2 + 40
+    );
+
+    ctx.fillStyle = "#475569";
+    ctx.font = "12px Segoe UI, system-ui, sans-serif";
+    ctx.fillText(
+      "WASD/Arrows: Move  |  1-3: Equip  |  Space/E: Use  |  P: Pause  |  R: Restart",
+      LOGICAL_WIDTH / 2,
+      LOGICAL_HEIGHT / 2 + 72
     );
 
     if (statusText) {
